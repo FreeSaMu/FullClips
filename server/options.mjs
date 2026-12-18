@@ -1,5 +1,6 @@
 import {EDIT_TEMPLATES,captionFont} from './templates.mjs';
 import {validBox,SPLIT_MIN,SPLIT_MAX} from './stack.mjs';import {stripLinks} from './onscreen.mjs';
+import {VTUBER_ID,VTUBER_POSITIONS,VTUBER_BOUNCES} from './vtuber.mjs';
 export const MUSIC_NAME=/^(?!\.)[\w ().,'&-]{1,120}\.(?:mp3|wav|m4a|aac|ogg|flac)$/i;
 export const RETIRED_TEMPLATES=['impact','podcast','explain','story','gaming'];
 export function validateOptions(input={}){
@@ -8,7 +9,7 @@ export function validateOptions(input={}){
  if(RETIRED_TEMPLATES.includes(input.editTemplate))input={...input,editTemplate:'custom'};
  const template=input.editTemplate&&input.editTemplate!=='custom'?EDIT_TEMPLATES.find(t=>t.id===input.editTemplate):null;
  if(input.editTemplate&&input.editTemplate!=='custom'&&!template)throw new Error('Plantilla de edición inválida');
- const out={camBox:null,gameBox:null,stackSplit:null,camTakeover:'off',stackStyle:'panels',count:'auto',autoExport:true,minDuration:45,maxDuration:90,threshold:.6,padding:.12,style:'clean',picker:'heuristic',model:'small',language:'es',punchIn:false,progressBar:false,faceTrack:false,framing:'center',musicEnabled:false,musicVolume:-29,editTemplate:'custom',font:'auto',accentColor:'auto',captionPosition:'lower',motionIntensity:'balanced',punchInterval:2.8,punchZoom:1.08,hookEnabled:false,hookText:'',hookDuration:2.8,titleMode:'persistent',contextText:'',seriesLabel:'',captionsEnabled:true,rankItems:[],rankActive:0,outputFormat:'shorts',captionReveal:'progressive',captionOffsetMs:0,vfx:'none',soundEffects:'off',soundVolume:-27,autoEffects:true,coldOpen:false,coldOpenSeconds:1.6,coldOpenAt:null,loopEnding:false,profanityAudio:'keep',cropX:null,musicTrack:'',letterboxAspect:'3:4',watermark:'',watermarkY:.82,flashColor:'auto',grade:'none',revealFx:false,cutFlash:false,tintFlashes:false,skullEnding:false,actionLabels:false,hookReveal:'pop',hookPosition:'top',keepPauses:false,scan:'auto',aiJudge:true,rawClip:false,campaign:'',autoHook:true,captionX:null,captionY:null,...template?.settings,...input};
+ const out={camBox:null,gameBox:null,stackSplit:null,camTakeover:'off',stackStyle:'panels',vtuberId:'',vtuberPosition:'bottom-right',vtuberScale:.32,vtuberBounce:'lively',vtuberMirror:false,count:'auto',autoExport:true,minDuration:45,maxDuration:90,threshold:.6,padding:.12,style:'clean',picker:'heuristic',model:'small',language:'es',punchIn:false,progressBar:false,faceTrack:false,framing:'center',musicEnabled:false,musicVolume:-29,editTemplate:'custom',font:'auto',accentColor:'auto',captionPosition:'lower',motionIntensity:'balanced',punchInterval:2.8,punchZoom:1.08,hookEnabled:false,hookText:'',hookDuration:2.8,titleMode:'persistent',contextText:'',seriesLabel:'',captionsEnabled:true,rankItems:[],rankActive:0,outputFormat:'shorts',captionReveal:'progressive',captionOffsetMs:0,vfx:'none',soundEffects:'off',soundVolume:-27,autoEffects:true,coldOpen:false,coldOpenSeconds:1.6,coldOpenAt:null,loopEnding:false,profanityAudio:'keep',cropX:null,musicTrack:'',letterboxAspect:'3:4',watermark:'',watermarkY:.82,flashColor:'auto',grade:'none',revealFx:false,cutFlash:false,tintFlashes:false,skullEnding:false,actionLabels:false,hookReveal:'pop',hookPosition:'top',keepPauses:false,scan:'auto',aiJudge:true,rawClip:false,campaign:'',autoHook:true,captionX:null,captionY:null,...template?.settings,...input};
  if(out.count!=='auto'&&(!Number.isInteger(out.count)||out.count<3||out.count>24))throw new Error('Cantidad inválida: se esperaba auto o 3–24');
  for(const [key,min,max] of [['minDuration',20,90],['maxDuration',20,90],['threshold',.2,2],['padding',.04,.25]])if(typeof out[key]!=='number'||!Number.isFinite(out[key])||out[key]<min||out[key]>max)throw new Error(`Valor inválido para ${key}: se esperaba ${min}–${max}`);
  if(out.minDuration>out.maxDuration)throw new Error('Rango de duración inválido');
@@ -62,6 +63,11 @@ export function validateOptions(input={}){
  if(typeof out.musicTrack!=='string'||(out.musicTrack&&!MUSIC_NAME.test(out.musicTrack)))throw new Error('Pista de música inválida');
  if(typeof out.campaign!=='string'||out.campaign.length>6000)throw new Error('Los requisitos de campaña deben tener 6000 caracteres o menos');
  // Raw clips (server/raw.mjs) have no transcript: the whole range plays and there is nothing to caption.
+ if(typeof out.vtuberId!=='string'||(out.vtuberId&&!VTUBER_ID.test(out.vtuberId)))throw new Error('VTuber inválido');
+ if(!VTUBER_POSITIONS.includes(out.vtuberPosition))throw new Error('Posición de VTuber inválida');
+ if(typeof out.vtuberScale!=='number'||!Number.isFinite(out.vtuberScale)||out.vtuberScale<.15||out.vtuberScale>.55)throw new Error('Tamaño de VTuber inválido: elige entre 0.15 y 0.55');
+ if(!VTUBER_BOUNCES.includes(out.vtuberBounce))throw new Error('Animación de VTuber inválida');
+ if(typeof out.vtuberMirror!=='boolean')throw new Error('Valor inválido para vtuberMirror');
  if(out.rawClip){out.keepPauses=true;out.captionsEnabled=false;}
  return out;
 }

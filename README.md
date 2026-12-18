@@ -30,6 +30,7 @@ Pega un enlace público de **YouTube, Twitch o Kick** (VODs, clips o directos qu
 - **Funciona como aplicación de escritorio en Windows:** incluye instalador automático en 1 clic (`Instalar FullClips.cmd`), icono propio (`assets/fullclips.ico`), lanzador sin consola (`Abrir FullClips.vbs`) y acceso directo en Escritorio y Menú Inicio.
 - **Ejecución 100% local:** la transcripción (Whisper) y la edición/renderizado (FFmpeg) ocurren en tu equipo sin subir tus videos a terceros.
 - **18 plantillas de edición y Cortador de video:** incluye *Cam Split*, *Tarjeta Luminosa*, *Meme Reveal*, *Skull Ending*, *Clip sin editar*, y un cortador manual con vista previa en vivo hasta 4K.
+- **Sección VTubers / PNGTubers reactivos:** sube avatares PNG o WebP con fondo transparente (1 o 2 poses: reposo y hablando), pruébalos en vivo, fíjalos por defecto y FullClips sincronizará su boca y rebote con la voz y reacciones de cada clip.
 - **IA opcional gratuita:** conecta tu clave de **Gemini**, **Groq** o **Ollama** local en `.env` para generar ganchos, títulos, descripciones y hashtags en español.
 - **Publicación y automatización:** calendario para programar/subir a YouTube, bandeja de entrada de TikTok y flujos automáticos para directos.
 
@@ -44,7 +45,7 @@ Pega un enlace público de **YouTube, Twitch o Kick** (VODs, clips o directos qu
    ```
 2. Haz doble clic en **`Instalar FullClips.cmd`** (o ejecútalo desde PowerShell).
    - Instala automáticamente si faltan: **Node.js LTS**, **Python 3.12** y **FFmpeg (full build con `libass`)**.
-   - Instala dependencias (`npm install`), prepara `.venv` (`npm run setup`), compila la interfaz (`npm run build`) y crea el acceso directo **FullClips** en tu **Escritorio** y **Menú Inicio**.
+   - Instala dependencias (`npm install`), prepara `.venv` (`npm run setup` y `npm run setup:faces`), compila la interfaz (`npm run build`) y crea el acceso directo **FullClips** en tu **Escritorio** y **Menú Inicio**.
 3. Abre **FullClips** haciendo doble clic en el icono del Escritorio (o en `Abrir FullClips.vbs`).
 
 ---

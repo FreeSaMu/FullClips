@@ -38,6 +38,8 @@ call npm install
 if errorlevel 1 goto :fail
 call npm run setup
 if errorlevel 1 goto :fail
+call npm run setup:faces
+if errorlevel 1 echo Aviso: no se pudieron instalar las herramientas de rostro (opcionales).
 call npm run build
 if errorlevel 1 goto :fail
 

@@ -285,3 +285,54 @@ a.brand-by:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .tip-qr-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;border:4px solid #fff;box-shadow:0 0 0 2.5px var(--pop-c)}
 .tip-link{display:inline-flex;align-items:center;gap:6px;margin-top:-4px;font:800 14px/1 var(--body);color:var(--blue-deep,#0f5f99);text-decoration:underline;text-underline-offset:3px}
 .tip-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* Sección VTubers / PNGTubers y vista previa reactiva (VtuberStudio.tsx + LivePreview.tsx) */
+.vtuber-page{max-width:1360px;margin:auto;padding:24px 0 40px;display:grid;gap:20px}
+.vtuber-page h1{font:400 clamp(28px,3vw,42px)/1.08 var(--display);margin:10px 0 6px;color:var(--text)}
+.vtuber-page p{margin:0;color:var(--text-soft);max-width:740px}
+.vtuber-layout{display:grid;grid-template-columns:minmax(310px,430px) minmax(300px,1fr);gap:24px;align-items:start}
+.vtuber-form,.vtuber-stage-card,.vtuber-library-card{background:var(--surface);border:max(1px,calc(3px*var(--bwk))) solid var(--edge);border-radius:18px;padding:20px;box-shadow:var(--pop-md,0 5px 0 var(--pop-c));display:grid;gap:14px}
+.vtuber-form-head,.vtuber-stage-top,.vtuber-library-head,.vtuber-controls-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vtuber-form h2,.vtuber-library-card h2{margin:0;font:400 22px/1.1 var(--display);color:var(--text)}
+.vtuber-form label{display:grid;gap:6px}
+.vtuber-uploads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vtuber-drop{cursor:pointer;position:relative}
+.vtuber-drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.vtuber-drop-box{display:grid;place-items:center;gap:6px;min-height:118px;padding:10px;border:max(1px,calc(2px*var(--bwk))) dashed var(--edge);border-radius:14px;background:var(--paper);text-align:center;color:var(--text-soft);transition:border-color .15s,background-color .15s}
+.vtuber-drop:hover .vtuber-drop-box{border-color:var(--accent,var(--blue));background:var(--sel)}
+.vtuber-drop-box img{max-height:94px;max-width:100%;object-fit:contain}
+.vtuber-grid-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vtuber-right{display:grid;gap:20px}
+.vtuber-stage-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vtuber-stage-actions .chosen{outline:2px solid var(--accent,var(--blue))}
+.vtuber-stage-frame{position:relative;overflow:hidden;margin:0 auto;background:linear-gradient(155deg,#1d2332,#0e1118);border:max(1px,calc(3px*var(--bwk))) solid var(--edge);border-radius:14px;width:100%}
+.vtuber-stage-frame.shorts{aspect-ratio:9/16;max-width:250px}
+.vtuber-stage-frame.video{aspect-ratio:16/9;max-width:480px}
+.vtuber-stage-mock{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;color:#cfd8e6;padding:18px;pointer-events:none}
+.vtuber-stage-mock span{font-weight:800;font-size:14px}
+.vtuber-stage-mock small{opacity:.7;font-size:12px}
+.vtuber-stage-empty{position:absolute;inset:auto 14px 14px;margin:0;text-align:center;font-size:13px;color:#fff;background:rgba(0,0,0,.6);padding:8px 10px;border-radius:10px}
+.vtuber-cards{display:grid;gap:12px}
+.vtuber-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px;border:max(1px,calc(2px*var(--bwk))) solid var(--edge);border-radius:14px;background:var(--paper)}
+.vtuber-card.is-default{border-color:var(--accent,var(--blue))}
+.vtuber-card-thumbs{display:flex;gap:6px;align-items:center}
+.vtuber-card-thumbs img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:repeating-conic-gradient(rgba(128,128,128,.18) 0 25%,transparent 0 50%) 50%/12px 12px;border:1px solid var(--edge);padding:3px}
+.vtuber-card-info{display:grid;gap:3px;min-width:0}
+.vtuber-card-info strong{font-size:15px;color:var(--text)}
+.vtuber-card-info small{font-size:12.5px;color:var(--text-soft)}
+.vtuber-default-pill{justify-self:start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sel);border:1px solid var(--edge);color:var(--text)}
+.vtuber-card-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.vtuber-controls{display:grid;gap:10px;padding-top:12px;margin-top:8px;border-top:max(1px,calc(2px*var(--bwk))) dashed var(--edge)}
+.vtuber-controls-head .field-label{display:inline-flex;align-items:center;gap:6px}
+.vtuber-tweaks{display:grid;gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:max(1px,calc(2px*var(--bwk))) solid var(--edge)}
+.vtuber-mini-badge{display:flex;align-items:center;gap:10px}
+.vtuber-mini-badge img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:var(--surface);border:1px solid var(--edge);padding:2px}
+.vtuber-mini-badge span{display:grid;gap:1px}
+.vtuber-mini-badge strong{font-size:13.5px}
+.vtuber-mini-badge small{font-size:12px;color:var(--text-soft)}
+.vtuber-overlay.is-talking.bounce-lively{animation:vtuber-hop-lively .26s ease-in-out infinite alternate}
+.vtuber-overlay.is-talking.bounce-subtle{animation:vtuber-hop-subtle .34s ease-in-out infinite alternate}
+@keyframes vtuber-hop-lively{from{transform:translateY(0) scale(1)}to{transform:translateY(-6%) scale(1.03)}}
+@keyframes vtuber-hop-subtle{from{transform:translateY(0)}to{transform:translateY(-2.5%)}}
+@media(prefers-reduced-motion:reduce){.vtuber-overlay.is-talking{animation:none!important}}
+@media(max-width:980px){.vtuber-layout{grid-template-columns:1fr}.vtuber-card{grid-template-columns:1fr}.vtuber-card-actions{justify-content:flex-start}}
